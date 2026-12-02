@@ -1,5 +1,6 @@
 # Statistics Formulas, Assumptions & Data Analysis Reference
 
+[![Statistics Cookbook CI](https://github.com/siumahameed/statistics-formulas-cheatsheet/actions/workflows/ci.yml/badge.svg)](https://github.com/siumahameed/statistics-formulas-cheatsheet/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![APA 7th](https://img.shields.io/badge/Reporting-APA%207th-green.svg)](./apa7-reporting-templates.md)
 [![Python & R](https://img.shields.io/badge/Code-Python%20%7C%20R%20%7C%20Excel-orange.svg)](#-code-cookbooks)
@@ -30,7 +31,10 @@ A structured, practical reference for **hypothesis testing, statistical formulas
 | [`guides/data-cleaning-checklist.md`](./guides/data-cleaning-checklist.md) | Pre-analysis checklist for missing values, duplicates, outliers, and schema normalization |
 | [`apa7-reporting-templates.md`](./apa7-reporting-templates.md) | Copy-ready APA 7th reporting templates with worked numerical examples |
 | [`code/python_stats_cookbook.py`](./code/python_stats_cookbook.py) | Runnable Python (`scipy.stats` / `numpy`) examples for all core tests |
+| [`code/stats_cli.py`](./code/stats_cli.py) | Interactive CSV CLI for descriptive stats, *t*-tests, Welch's *t*, Mann-Whitney *U*, and correlation |
 | [`code/r_stats_cookbook.R`](./code/r_stats_cookbook.R) | Runnable base R examples for hypothesis tests, correlation, and regression |
+| [`data/sample_experiment.csv`](./data/sample_experiment.csv) | Sample 20-subject experiment dataset (`group`, `pre_score`, `post_score`, `study_hours`, `passed`) |
+| [`tests/test_stats_cookbook.py`](./tests/test_stats_cookbook.py) | Automated pytest verification for all statistical CLI calculations |
 
 ---
 
@@ -114,10 +118,18 @@ Useful browser tools (no upload to third-party servers required):
 
 ---
 
-## 💻 Code Cookbooks
+## 💻 Code Cookbooks & Interactive CLI
 
+- **Run the interactive CSV CLI on the included sample dataset:**
+  ```bash
+  pip install -r requirements.txt
+  python code/stats_cli.py --csv data/sample_experiment.csv --describe post_score
+  python code/stats_cli.py --csv data/sample_experiment.csv --ttest post_score --group group
+  python code/stats_cli.py --csv data/sample_experiment.csv --corr study_hours post_score
+  ```
 - **Python (`scipy.stats` & `numpy`):** [`code/python_stats_cookbook.py`](./code/python_stats_cookbook.py)
 - **R (base `stats`):** [`code/r_stats_cookbook.R`](./code/r_stats_cookbook.R)
+- **Run tests:** `pytest -v`
 
 ---
 
